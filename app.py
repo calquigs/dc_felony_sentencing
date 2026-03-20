@@ -149,7 +149,13 @@ if metric == "Imposed Sentence Length":
         )
 
         trace_names = [t.name for t in fig.data]
-        x_cats = list(dict.fromkeys(cat for t in fig.data for cat in t.x))
+        data_cats = set()
+        for t in fig.data:
+            data_cats.update(t.x)
+        if x_col in cat_orders:
+            x_cats = [c for c in cat_orders[x_col] if c in data_cats]
+        else:
+            x_cats = list(dict.fromkeys(cat for t in fig.data for cat in t.x))
         n_traces = len(trace_names)
         step = (1 - 0.3) / max(n_traces, 1)  # 0.3 = default boxgroupgap
 
