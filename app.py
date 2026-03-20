@@ -10,6 +10,7 @@ from src.load_data import get_sentencing_df, CACHE_PATH
 
 CATEGORY_ORDERS = {
     "OFFENSE_TYPE": ["Homicide", "Violent", "Sex", "Weapon", "Drug", "Property", "Other"],
+    "OFFENSE_SEVERITY": ["M1", "M2", "M3", "M4", "M5", "M6", "M7","D1", "D2", "D3", "D4"],
     "RACE": [
         "Black", "White", "Hispanic", "Asian",
         "Native American", "Pacific Islander", "Other or Unknown",
